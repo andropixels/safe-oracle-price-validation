@@ -107,3 +107,14 @@ fn rejects_invalid_configuration_values() {
     assert_error(validate_config(200, 0, 1_000), ErrorCode::InvalidOracleAge);
     assert_error(validate_config(200, 60, 0), ErrorCode::InvalidMaxTradeSize);
 }
+
+#[test]
+fn rejects_extremely_large_confidence_without_overflow() {
+    let mut input = oracle_input();
+    input.confidence_interval = u64::MAX;
+
+    assert_error(
+        validate_oracle_input(&market_config(), &input, 1_030),
+        ErrorCode::ConfidenceTooHigh,
+    );
+}
