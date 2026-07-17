@@ -51,6 +51,10 @@ fn rejects_zero_and_negative_prices() {
 
 #[test]
 fn enforces_confidence_limit_boundaries() {
+    let mut zero_confidence = oracle_input();
+    zero_confidence.confidence_interval = 0;
+    assert!(validate_oracle_input(&market_config(), &zero_confidence, 1_030).is_ok());
+
     let mut at_limit = oracle_input();
     at_limit.confidence_interval = 2_000;
     assert!(validate_oracle_input(&market_config(), &at_limit, 1_030).is_ok());
