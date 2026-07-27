@@ -233,6 +233,23 @@ fn rejects_unsafe_oracle_inputs() {
             OracleInput {
                 price: 100_000,
                 confidence_interval: 1_000,
+                timestamp: 1_001,
+                trade_size: 500,
+            },
+        ),
+        "OracleTimestampInFuture",
+    );
+
+    send_ix_expect_err(
+        &mut svm,
+        &admin,
+        &[],
+        validate_ix(
+            program_id,
+            market_config,
+            OracleInput {
+                price: 100_000,
+                confidence_interval: 1_000,
                 timestamp: 970,
                 trade_size: 1_001,
             },
