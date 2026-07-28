@@ -69,6 +69,10 @@ fn enforces_confidence_limit_boundaries() {
 
 #[test]
 fn enforces_freshness_boundaries() {
+    let mut just_published = oracle_input();
+    just_published.timestamp = 1_000;
+    assert!(validate_oracle_input(&market_config(), &just_published, 1_000).is_ok());
+
     let mut exactly_max_age = oracle_input();
     exactly_max_age.timestamp = 940;
     assert!(validate_oracle_input(&market_config(), &exactly_max_age, 1_000).is_ok());
